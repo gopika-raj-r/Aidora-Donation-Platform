@@ -1,0 +1,315 @@
+:root {
+    --primary-blue: #2563eb;
+    /* Modern vibrant blue */
+    --hover-blue: #1d4ed8;
+    --light-blue: #eff6ff;
+    --accent-blue: #3b82f6;
+    --white: #FFFFFF;
+    --dark-text: #1e293b;
+    --light-text: #64748b;
+    --border-color: #e2e8f0;
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    margin: 0;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+.auth-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Aesthetic Gradient Background */
+    background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+    background-size: 200% 200%;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Abstract 3D Background Shapes */
+.auth-container::before,
+.auth-container::after {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 0;
+    opacity: 0.5;
+    animation: floatShape 10s infinite alternate ease-in-out;
+}
+
+.auth-container::before {
+    background: #3b82f6;
+    top: -100px;
+    left: -100px;
+    animation-delay: -5s;
+}
+
+.auth-container::after {
+    background: #60a5fa;
+    bottom: -100px;
+    right: -100px;
+}
+
+@keyframes floatShape {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(50px, 50px) scale(1.1);
+    }
+}
+
+.auth-card {
+    background: rgba(255, 255, 255, 0.65);
+    /* Glassmorphic feel */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 480px;
+    transition: var(--transition);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    position: relative;
+    z-index: 10;
+
+    /* Minimalistic 3D Entrance/Hover */
+    animation: cardEntrance 0.6s ease-out;
+}
+
+.auth-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 25px 50px -12px rgba(37, 99, 235, 0.15);
+}
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(20px) rotateX(5deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotateX(0);
+    }
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.auth-header h2 {
+    background: linear-gradient(to right, #2563eb, #1d4ed8);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 800;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 1.5rem;
+}
+
+.auth-header h3 {
+    color: var(--dark-text);
+    font-weight: 700;
+    font-size: 1.75rem;
+    margin: 0;
+}
+
+.auth-header .text-muted {
+    font-size: 0.95rem;
+    color: var(--light-text);
+}
+
+.auth-redirect-link {
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s;
+}
+
+.auth-redirect-link:hover {
+    transform: scale(1.02);
+}
+
+.auth-form-group {
+    margin-bottom: 24px;
+    position: relative;
+}
+
+.auth-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--dark-text);
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+.auth-input,
+.auth-textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid transparent;
+    background-color: #f1f5f9;
+    border-radius: 12px;
+    font-size: 0.9375rem;
+    color: var(--dark-text);
+    transition: var(--transition);
+    outline: none;
+}
+
+.auth-input:focus,
+.auth-textarea:focus {
+    background-color: var(--white);
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 4px var(--light-blue);
+}
+
+.auth-input.is-invalid,
+.auth-textarea.is-invalid {
+    border-color: #ef4444;
+    /* Keep error red for semantic meaning */
+    background-color: #fef2f2;
+}
+
+.auth-textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.error-message {
+    color: #ef4444;
+    font-size: 0.85rem;
+    margin-top: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 500;
+}
+
+.auth-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--primary-blue), var(--hover-blue));
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 10px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.2);
+}
+
+.auth-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(37, 99, 235, 0.3);
+}
+
+.auth-btn:active {
+    transform: translateY(0);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 24px;
+    color: var(--light-text);
+    font-size: 0.95rem;
+}
+
+.auth-link {
+    color: var(--primary-blue);
+    text-decoration: none;
+    font-weight: 600;
+    transition: var(--transition);
+    position: relative;
+}
+
+.auth-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--primary-blue);
+    transition: width 0.3s ease;
+}
+
+.auth-link:hover::after {
+    width: 100%;
+}
+
+.auth-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border-color), transparent);
+    margin: 24px 0;
+}
+
+.auth-card-wide {
+    max-width: 900px;
+    padding: 30px;
+}
+
+.auth-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+/* Make grid stack on smaller screens */
+@media (max-width: 768px) {
+    .auth-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+}
+
+.auth-full-width {
+    grid-column: 1 / -1;
+}
+
+.password-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.password-toggle-icon {
+    position: absolute;
+    right: 15px;
+    cursor: pointer;
+    color: var(--light-text);
+    font-size: 1.1rem;
+    transition: color 0.3s;
+    user-select: none;
+    z-index: 5;
+}
+
+.password-toggle-icon:hover {
+    color: var(--primary-blue);
+}
+
+.auth-input[type="password"],
+.auth-input[type="text"].password-input {
+    /* Assuming we add this class when toggled */
+    padding-right: 45px;
+}
